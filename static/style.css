@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+    color: #102a43;
+}
+
+.title-text {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0;
+    color: #0f766e;
+    animation: titleFloat 4s ease-in-out infinite;
+}
+
+.button-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.generate-button {
+    background-color: #0d9488;
+    color: #ffffff;
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.generate-button:hover {
+    background-color: #0f766e;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 22px rgba(13, 148, 136, 0.45);
+}
+
+.generate-button:active {
+    transform: translateY(1px) scale(0.97);
+    animation: buttonRipple 0.35s ease-out;
+}
+
+.sentence-section {
+    max-width: 600px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.sentence-text {
+    display: none;
+    width: 100%;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(16, 42, 67, 0.08);
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    color: #102a43;
+}
+
+.sentence-text.show {
+    display: block;
+    animation: sentencePopIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes titleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes buttonRipple {
+    0% {
+        box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.5);
+    }
+    100% {
+        box-shadow: 0 0 0 16px rgba(13, 148, 136, 0);
+    }
+}
+
+@keyframes sentencePopIn {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
